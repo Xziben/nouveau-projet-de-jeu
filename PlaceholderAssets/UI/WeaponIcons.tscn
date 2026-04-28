@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3 uid="uid://weaponicons001"]
+
+[node name="WeaponIcons" type="Node2D"]
+
+[node name="WeaponProjectile" type="Polygon2D" parent="."]
+position = Vector2(-80, 0)
+polygon = PackedVector2Array(0, -6, 4, -4, 4, 4, 0, 6, -4, 4, -4, -4)
+color = Color(0.902, 0.843, 0.545, 1)
+
+[node name="WeaponRapid" type="Node2D" parent="."]
+position = Vector2(-40, 0)
+
+[node name="Bar1" type="Polygon2D" parent="WeaponRapid"]
+polygon = PackedVector2Array(-3, -6, -1, -6, -1, 6, -3, 6)
+color = Color(0.831, 0.416, 0.184, 1)
+
+[node name="Bar2" type="Polygon2D" parent="WeaponRapid"]
+polygon = PackedVector2Array(1, -6, 3, -6, 3, 6, 1, 6)
+color = Color(0.831, 0.416, 0.184, 1)
+
+[node name="WeaponShotgun" type="Node2D" parent="."]
+position = Vector2(0, 0)
+
+[node name="Body" type="Polygon2D" parent="WeaponShotgun"]
+polygon = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+color = Color(0.545, 0.271, 0.075, 1)
+
+[node name="BarrelLeft" type="Polygon2D" parent="WeaponShotgun"]
+position = Vector2(-3, -6)
+polygon = PackedVector2Array(-1, 0, 1, 0, 1, 6, -1, 6)
+color = Color(0.902, 0.843, 0.545, 1)
+
+[node name="BarrelRight" type="Polygon2D" parent="WeaponShotgun"]
+position = Vector2(3, -6)
+polygon = PackedVector2Array(-1, 0, 1, 0, 1, 6, -1, 6)
+color = Color(0.902, 0.843, 0.545, 1)
+
+[node name="WeaponLaser" type="Polygon2D" parent="."]
+position = Vector2(40, 0)
+polygon = PackedVector2Array(0, -7, 5, 0, 0, 7, -5, 0)
+color = Color(0.761, 0.239, 0.333, 1)

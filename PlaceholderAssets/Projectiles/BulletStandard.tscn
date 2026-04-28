@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://bulletstd001"]
+
+[node name="BulletStandard" type="Node2D"]
+
+[node name="Core" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-3, -6, 3, -6, 4, 0, -4, 0)
+color = Color(0.902, 0.843, 0.545, 1)
+
+[node name="Glow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2, -5, 2, -5, 3, -1, -3, -1)
+color = Color(1, 1, 0.867, 1)

@@ -1,0 +1,277 @@
+[gd_scene load_steps=14 format=3 uid="uid://rogue001"]
+
+[ext_resource type="Script" path="res://Scripts/Core/InputManager.cs" id="1_input"]
+[ext_resource type="Script" path="res://Scripts/Core/SpawnManager.cs" id="2_spawn"]
+[ext_resource type="Script" path="res://Scripts/Progression/UpgradeSystem.cs" id="3_upgrade"]
+[ext_resource type="Script" path="res://Scripts/UI/GameUI.cs" id="4_ui"]
+[ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemy.tscn" id="6_enemy"]
+[ext_resource type="Script" path="res://Scripts/Core/GameManager.cs" id="7_gamemanager"]
+[ext_resource type="Script" path="res://Scripts/UI/GameOverUI.cs" id="8_gameover"]
+[ext_resource type="Script" path="res://Scripts/UI/BuildHUD.cs" id="9_buildhud"]
+[ext_resource type="Script" path="res://Scripts/FX/FXManager.cs" id="10_fx"]
+
+[sub_resource type="TileSet" id="TileSet_rogue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(50, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outer"]
+size = Vector2(2000, 50)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_rogue"]
+
+[node name="MainRogue" type="Node2D"]
+
+[node name="InputManager" type="Node" parent="."]
+script = ExtResource("1_input")
+process_mode = 3
+
+[node name="SpawnManager" type="Node" parent="."]
+script = ExtResource("2_spawn")
+EnemyScene = ExtResource("6_enemy")
+SpawnInterval = 2.0
+MinSpawnDistance = 500.0
+MaxSpawnDistance = 800.0
+MaxEnemies = 50
+
+[node name="Enemies" type="Node" parent="."]
+
+[node name="Bullets" type="Node" parent="."]
+
+[node name="GameManager" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("7_gamemanager")
+
+[node name="FXManager" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("10_fx")
+
+[node name="UpgradeSystem" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("3_upgrade")
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("4_ui")
+
+[node name="WaveLabel" type="Label" parent="UI"]
+visible = false
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "SURVIVAL MODE"
+
+[node name="LevelLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "LEVEL: 1"
+
+[node name="XPLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 300.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 20
+text = "XP: 0 / 50"
+
+[node name="EnemiesLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 200.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 20
+text = "ENEMIES: 0"
+
+[node name="HealthLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 200.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 20
+text = "HP: 2/2"
+
+[node name="GameOverUI" type="Control" parent="UI"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_gameover")
+
+[node name="BuildHUD" type="Control" parent="UI"]
+process_mode = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("9_buildhud")
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+position = Vector2(960, 540)
+
+[node name="Map" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="Map"]
+z_index = -10
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 2920.0
+offset_bottom = 2080.0
+color = Color(0.12, 0.35, 0.18, 1)
+
+[node name="GroundDetail1" type="ColorRect" parent="Map"]
+z_index = -9
+offset_left = 200.0
+offset_top = 200.0
+offset_right = 600.0
+offset_bottom = 500.0
+color = Color(0.14, 0.38, 0.2, 1)
+
+[node name="GroundDetail2" type="ColorRect" parent="Map"]
+z_index = -9
+offset_left = 1200.0
+offset_top = 800.0
+offset_right = 1800.0
+offset_bottom = 1200.0
+color = Color(0.1, 0.32, 0.16, 1)
+
+[node name="GroundDetail3" type="ColorRect" parent="Map"]
+z_index = -9
+offset_left = 800.0
+offset_top = 1400.0
+offset_right = 1400.0
+offset_bottom = 1700.0
+color = Color(0.15, 0.4, 0.22, 1)
+
+[node name="Walls" type="Node" parent="Map"]
+
+[node name="OuterWallTop" type="StaticBody2D" parent="Map/Walls"]
+position = Vector2(960, -950)
+collision_layer = 1
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/OuterWallTop"]
+shape = SubResource("RectangleShape2D_outer")
+
+[node name="Visual" type="ColorRect" parent="Map/Walls/OuterWallTop"]
+offset_left = -1000.0
+offset_top = -25.0
+offset_right = 1000.0
+offset_bottom = 25.0
+color = Color(0.15, 0.25, 0.15, 1)
+
+[node name="OuterWallBottom" type="StaticBody2D" parent="Map/Walls"]
+position = Vector2(960, 2030)
+collision_layer = 1
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/OuterWallBottom"]
+shape = SubResource("RectangleShape2D_outer")
+
+[node name="Visual" type="ColorRect" parent="Map/Walls/OuterWallBottom"]
+offset_left = -1000.0
+offset_top = -25.0
+offset_right = 1000.0
+offset_bottom = 25.0
+color = Color(0.15, 0.25, 0.15, 1)
+
+[node name="OuterWallLeft" type="StaticBody2D" parent="Map/Walls"]
+position = Vector2(-950, 540)
+collision_layer = 1
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/OuterWallLeft"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="ColorRect" parent="Map/Walls/OuterWallLeft"]
+offset_left = -25.0
+offset_top = -1500.0
+offset_right = 25.0
+offset_bottom = 1500.0
+color = Color(0.15, 0.25, 0.15, 1)
+
+[node name="OuterWallRight" type="StaticBody2D" parent="Map/Walls"]
+position = Vector2(2870, 540)
+collision_layer = 1
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/OuterWallRight"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="ColorRect" parent="Map/Walls/OuterWallRight"]
+offset_left = -25.0
+offset_top = -1500.0
+offset_right = 25.0
+offset_bottom = 1500.0
+color = Color(0.15, 0.25, 0.15, 1)
+
+[node name="InnerWalls" type="Node" parent="Map/Walls"]
+
+[node name="Wall1" type="StaticBody2D" parent="Map/Walls/InnerWalls"]
+position = Vector2(400, 400)
+collision_layer = 1
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/InnerWalls/Wall1"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="ColorRect" parent="Map/Walls/InnerWalls/Wall1"]
+offset_left = -100.0
+offset_top = -25.0
+offset_right = 100.0
+offset_bottom = 25.0
+color = Color(0.35, 0.28, 0.2, 1)
+
+[node name="Wall2" type="StaticBody2D" parent="Map/Walls/InnerWalls"]
+position = Vector2(1500, 800)
+collision_layer = 1
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/InnerWalls/Wall2"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="ColorRect" parent="Map/Walls/InnerWalls/Wall2"]
+offset_left = -25.0
+offset_top = -100.0
+offset_right = 25.0
+offset_bottom = 100.0
+color = Color(0.4, 0.32, 0.22, 1)
+
+[node name="Wall3" type="StaticBody2D" parent="Map/Walls/InnerWalls"]
+position = Vector2(2000, 200)
+collision_layer = 1
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/InnerWalls/Wall3"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="ColorRect" parent="Map/Walls/InnerWalls/Wall3"]
+offset_left = -150.0
+offset_top = -25.0
+offset_right = 150.0
+offset_bottom = 25.0
+color = Color(0.38, 0.3, 0.2, 1)
+
+[node name="Wall4" type="StaticBody2D" parent="Map/Walls/InnerWalls"]
+position = Vector2(600, 1200)
+collision_layer = 1
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/InnerWalls/Wall4"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="ColorRect" parent="Map/Walls/InnerWalls/Wall4"]
+offset_left = -25.0
+offset_top = -80.0
+offset_right = 25.0
+offset_bottom = 80.0
+color = Color(0.42, 0.34, 0.24, 1)

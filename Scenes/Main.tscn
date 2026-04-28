@@ -1,0 +1,145 @@
+[gd_scene load_steps=7 format=3 uid="uid://b2kllwl6juoxq"]
+
+[ext_resource type="Script" path="res://Scripts/Core/InputManager.cs" id="1_input"]
+[ext_resource type="Script" path="res://Scripts/Core/GameManager.cs" id="2_game"]
+[ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="3_player_scene"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemy.tscn" id="4_enemy_scene"]
+[ext_resource type="Script" path="res://Scripts/UI/GameUI.cs" id="5_ui"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(50, 50)
+
+[node name="Main" type="Node2D"]
+
+[node name="InputManager" type="Node" parent="."]
+script = ExtResource("1_input")
+process_mode = 3
+
+[node name="GameManager" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("2_game")
+TotalEnemiesToSpawn = 5
+MinSpawnDistanceFromPlayer = 250.0
+EnemyScene = ExtResource("4_enemy_scene")
+PlayerScene = ExtResource("3_player_scene")
+
+[node name="Enemies" type="Node" parent="GameManager"]
+
+[node name="Bullets" type="Node" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("3_player_scene")]
+position = Vector2(400, 300)
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(400, 300)
+
+[node name="EnemySpawn" type="Marker2D" parent="."]
+position = Vector2(200, 200)
+groups = ["EnemySpawn"]
+
+[node name="EnemySpawn2" type="Marker2D" parent="."]
+position = Vector2(600, 200)
+groups = ["EnemySpawn"]
+
+[node name="EnemySpawn3" type="Marker2D" parent="."]
+position = Vector2(200, 400)
+groups = ["EnemySpawn"]
+
+[node name="EnemySpawn4" type="Marker2D" parent="."]
+position = Vector2(600, 400)
+groups = ["EnemySpawn"]
+
+[node name="EnemySpawn5" type="Marker2D" parent="."]
+position = Vector2(400, 150)
+groups = ["EnemySpawn"]
+
+[node name="Walls" type="Node" parent="."]
+
+[node name="WallTop" type="StaticBody2D" parent="Walls"]
+position = Vector2(400, 0)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallTop"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="WallBottom" type="StaticBody2D" parent="Walls"]
+position = Vector2(400, 600)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallBottom"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="WallLeft" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, 300)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallLeft"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="WallRight" type="StaticBody2D" parent="Walls"]
+position = Vector2(800, 300)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallRight"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -1
+offset_right = 800.0
+offset_bottom = 600.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("5_ui")
+
+[node name="WaveLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "WAVE: 1"
+
+[node name="EnemiesLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 20
+text = "ENEMIES: 0"
+
+[node name="HealthLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 200.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 20
+text = "HP: 2/2"

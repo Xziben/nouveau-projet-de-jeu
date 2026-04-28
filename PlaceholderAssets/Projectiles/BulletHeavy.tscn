@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://hu7koiqy5rfc"]
+
+[node name="BulletHeavy" type="Node2D"]
+
+[node name="Outer" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-6, -8, 6, -8, 8, 0, 6, 8, -6, 8, -8, 0)
+color = Color(0.761, 0.239, 0.333, 1)
+
+[node name="Mid" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-4, -6, 4, -6, 5, 0, 4, 6, -4, 6, -5, 0)
+color = Color(0.545, 0.149, 0.208, 1)
+
+[node name="Core" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2, -3, 2, -3, 3, 0, 2, 3, -2, 3, -3, 0)
+color = Color(0.831, 0.416, 0.184, 1)

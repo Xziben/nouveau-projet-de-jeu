@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3 uid="uid://enemyfast001"]
+
+[node name="EnemyFastVisual" type="Node2D"]
+
+[node name="Body" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-8, -4, 8, -4, 10, 4, -10, 4)
+color = Color(0.831, 0.416, 0.184, 1)
+
+[node name="Head" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-6, -10, 6, -10, 8, -4, -8, -4)
+color = Color(0.902, 0.584, 0.353, 1)
+
+[node name="EyeLeft" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-4, -8, -2, -8, -2, -6, -4, -6)
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="EyeRight" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(2, -8, 4, -8, 4, -6, 2, -6)
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="LegFL" type="Polygon2D" parent="."]
+position = Vector2(-6, 6)
+polygon = PackedVector2Array(-2, 0, 2, 0, 1, 8, -1, 8)
+color = Color(0.831, 0.416, 0.184, 1)
+
+[node name="LegFR" type="Polygon2D" parent="."]
+position = Vector2(6, 6)
+polygon = PackedVector2Array(-2, 0, 2, 0, 1, 8, -1, 8)
+color = Color(0.831, 0.416, 0.184, 1)
+
+[node name="LegBL" type="Polygon2D" parent="."]
+position = Vector2(-8, 2)
+polygon = PackedVector2Array(-2, 0, 2, 0, 1, 6, -1, 6)
+color = Color(0.165, 0.122, 0.102, 1)
+
+[node name="LegBR" type="Polygon2D" parent="."]
+position = Vector2(8, 2)
+polygon = PackedVector2Array(-2, 0, 2, 0, 1, 6, -1, 6)
+color = Color(0.165, 0.122, 0.102, 1)
+
+[node name="Tail" type="Polygon2D" parent="."]
+position = Vector2(-10, 0)
+polygon = PackedVector2Array(0, -2, 8, 0, 0, 2)
+color = Color(0.902, 0.584, 0.353, 1)

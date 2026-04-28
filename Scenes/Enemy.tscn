@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3 uid="uid://c0tn4gyq1ngk1"]
+
+[ext_resource type="Script" path="res://Scripts/Enemy/EnemyController.cs" id="1_enemy"]
+[ext_resource type="Script" path="res://Scripts/Combat/Health.cs" id="2_health"]
+[ext_resource type="PackedScene" path="res://PlaceholderAssets/Enemies/EnemyMeleeVisual.tscn" id="3_melee"]
+[ext_resource type="PackedScene" path="res://PlaceholderAssets/Enemies/EnemyFastVisual.tscn" id="4_fast"]
+[ext_resource type="PackedScene" path="res://PlaceholderAssets/Enemies/EnemyTankVisual.tscn" id="5_tank"]
+[ext_resource type="PackedScene" path="res://PlaceholderAssets/Enemies/EnemyRangedVisual.tscn" id="6_ranged"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fast"]
+size = Vector2(20, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tank"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ranged"]
+size = Vector2(24, 24)
+
+[node name="Enemy" type="CharacterBody2D" groups=["Enemies"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_enemy")
+Speed = 180.0
+DetectionRange = 400.0
+AttackRange = 50.0
+AttackCooldown = 1.0
+AttackDamage = 1
+
+[node name="VisualMelee" type="Node2D" parent="."]
+
+[node name="Visual" parent="VisualMelee" instance=ExtResource("3_melee")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+MaxHealth = 1
+
+[node name="VisualFast" type="Node2D" parent="."]
+visible = false
+
+[node name="Visual" parent="VisualFast" instance=ExtResource("4_fast")]
+
+[node name="VisualTank" type="Node2D" parent="."]
+visible = false
+
+[node name="Visual" parent="VisualTank" instance=ExtResource("5_tank")]
+
+[node name="VisualRanged" type="Node2D" parent="."]
+visible = false
+
+[node name="Visual" parent="VisualRanged" instance=ExtResource("6_ranged")]

@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://bulletfast001"]
+
+[node name="BulletFast" type="Node2D"]
+
+[node name="Trail" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-8, -1, 8, -1, 8, 1, -8, 1)
+color = Color(0.49, 0.639, 0.788, 0.5)
+
+[node name="Core" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-6, -2, 10, -2, 10, 2, -6, 2)
+color = Color(0.831, 0.773, 0.725, 1)
+
+[node name="Tip" type="Polygon2D" parent="."]
+position = Vector2(10, 0)
+polygon = PackedVector2Array(0, -2, 4, 0, 0, 2)
+color = Color(0.49, 0.639, 0.788, 1)

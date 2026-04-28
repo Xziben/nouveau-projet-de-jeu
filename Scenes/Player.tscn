@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://dmkr3e4qmh1gf"]
+
+[ext_resource type="Script" path="res://Scripts/Player/PlayerController.cs" id="1_player"]
+[ext_resource type="Script" path="res://Scripts/Player/CameraShake.cs" id="3_camera"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerXP.cs" id="4_xp"]
+[ext_resource type="Script" path="res://Scripts/Weapons/WeaponManager.cs" id="5_weapon_manager"]
+[ext_resource type="Script" path="res://Scripts/Buffs/BuffManager.cs" id="6_buff_manager"]
+[ext_resource type="PackedScene" path="res://PlaceholderAssets/Player/PlayerVisual.tscn" id="7_visual"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(20, 20)
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_player")
+Speed = 400.0
+
+[node name="Visual" parent="." instance=ExtResource("7_visual")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = false
+
+[node name="CameraShake" type="Node" parent="Camera2D"]
+script = ExtResource("3_camera")
+
+[node name="Weapon" type="Node2D" parent="."]
+position = Vector2(0, -15)
+
+[node name="Muzzle" type="Marker2D" parent="Weapon"]
+position = Vector2(0, -5)
+
+[node name="WeaponManager" type="Node" parent="."]
+script = ExtResource("5_weapon_manager")
+
+[node name="BuffManager" type="Node" parent="."]
+script = ExtResource("6_buff_manager")
+
+[node name="PlayerXP" type="Node" parent="."]
+script = ExtResource("4_xp")
+BaseXPToNextLevel = 50
+XPMultiplier = 1.3
